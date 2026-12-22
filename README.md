@@ -6,45 +6,6 @@ waveforms, imaging and laboratory results across databases.**
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 ![Version 0.4.0, pre-release](https://img.shields.io/badge/version-0.4.0%20pre--release-informational)
 
-**Version 0.4.0 (pre-release, November 2026).** A recording database may hold its recordings'
-indexes, made ahead of time with `db-builder indexes`, which Medorama takes instead of indexing
-the recordings itself, and may list each recording's signals by name, so that `has icu-bp-ART`
-finds the patients with a recording of arterial pressure
-([databases.md](docs/databases.md#indexes-and-signals-a-recording-database-holds)); the installers
-no longer print setuptools' "Compat editable installs" warning, and a 0.3.3 installation updates
-in place. In 0.3.3, opening a patient stopped making the server
-print "database is locked" (the page's simultaneous requests wrote the same workspace file), and
-`medorama serve` warns when the workspace is on a network file system
-([administration.md](docs/administration.md#the-control-store-and-the-workspace)). A
-measurement's dates are sent to the database, and a search's reasons are written out for the
-page shown only ([performance.md](docs/performance.md#what-a-criterion-reads)). The installers
-check Python (and for a Rust build `make` and Perl) before they build anything, and say what to do; the VitalStream
-tab, opened directly, asks for a recording from a patient's page instead of showing the last
-one the viewer opened, and a cohort search under way shows *Searching… please wait* in an amber
-pill. 0.3.2 made searches read less of each database: a threshold sent to the
-database, an optional `has` view for `has ecg`, answers kept while a database's data stay the
-same, and criteria read in parallel, with the same results. It gave a patient's page's detail
-the most room, with columns you can resize, the allergies first in its left column, the
-databases at the end of the patient bar, ↑ ↓ through what was done, and the next entries read
-ahead; and it put the demo on its own port, 8095, beside a site's installation. 0.3.1 made a patient's page
-of four columns that names what was done and shows each fact once, comparing each ECG with the
-patient's previous one ([patient-page.md](docs/design/patient-page.md)); made the demo an
-installation of its own ([demo.md](docs/design/demo.md)); let criteria read databases of
-millions of rows and a database give the dates of each person's first and latest data; and added
-`medorama databases views`, which replaces a database's views. Since 0.3.0, Medorama keeps of each connected database only
-its subjects (their identities and encounters) and the names and units of its variables, and
-reads the rest from the database when it is asked: connecting a database of millions of rows
-takes minutes, not hours ([connected-databases.md](docs/design/connected-databases.md)). 0.2.1
-added strict reading of GE MUSE ECGs, with their median beats. Since 0.2.0, Medorama connects
-databases instead of
-importing data: OMOP, SQL views, or a SQLite database built with the new
-[db-builder](db-builder/README.md). Each database's workspace and indexes are encrypted with that
-database's own key, and access is granted per database. The release also has a full synthetic
-demo of 40 patients in six databases, and the fixes of a senior engineering, clinical and
-privacy review. A 0.1.0 installation is set up again rather than updated
-([upgrading from 0.1.0](docs/install.md#upgrading-from-010)); every change is in the
-[changelog](medorama/CHANGELOG.md).
-
 [Install](docs/install.md) ·
 [Get started](docs/getting-started.md) ·
 [User's manual](docs/user-manual/medorama-user-manual.pdf) ·
@@ -281,6 +242,45 @@ Medorama's programs include third-party components under their own licenses, lis
 [wfdb-x](https://github.com/alphanumericslab/wfdb-x), a separate open-source project under its
 own license; every program can also be built without WFDB support, and then contains no wfdb-x
 code ([building](docs/building.md#without-wfdb)).
+
+**Version 0.4.0 (pre-release, November 2026).** A recording database may hold its recordings'
+indexes, made ahead of time with `db-builder indexes`, which Medorama takes instead of indexing
+the recordings itself, and may list each recording's signals by name, so that `has icu-bp-ART`
+finds the patients with a recording of arterial pressure
+([databases.md](docs/databases.md#indexes-and-signals-a-recording-database-holds)); the installers
+no longer print setuptools' "Compat editable installs" warning, and a 0.3.3 installation updates
+in place. In 0.3.3, opening a patient stopped making the server
+print "database is locked" (the page's simultaneous requests wrote the same workspace file), and
+`medorama serve` warns when the workspace is on a network file system
+([administration.md](docs/administration.md#the-control-store-and-the-workspace)). A
+measurement's dates are sent to the database, and a search's reasons are written out for the
+page shown only ([performance.md](docs/performance.md#what-a-criterion-reads)). The installers
+check Python (and for a Rust build `make` and Perl) before they build anything, and say what to do; the VitalStream
+tab, opened directly, asks for a recording from a patient's page instead of showing the last
+one the viewer opened, and a cohort search under way shows *Searching… please wait* in an amber
+pill. 0.3.2 made searches read less of each database: a threshold sent to the
+database, an optional `has` view for `has ecg`, answers kept while a database's data stay the
+same, and criteria read in parallel, with the same results. It gave a patient's page's detail
+the most room, with columns you can resize, the allergies first in its left column, the
+databases at the end of the patient bar, ↑ ↓ through what was done, and the next entries read
+ahead; and it put the demo on its own port, 8095, beside a site's installation. 0.3.1 made a patient's page
+of four columns that names what was done and shows each fact once, comparing each ECG with the
+patient's previous one ([patient-page.md](docs/design/patient-page.md)); made the demo an
+installation of its own ([demo.md](docs/design/demo.md)); let criteria read databases of
+millions of rows and a database give the dates of each person's first and latest data; and added
+`medorama databases views`, which replaces a database's views. Since 0.3.0, Medorama keeps of each connected database only
+its subjects (their identities and encounters) and the names and units of its variables, and
+reads the rest from the database when it is asked: connecting a database of millions of rows
+takes minutes, not hours ([connected-databases.md](docs/design/connected-databases.md)). 0.2.1
+added strict reading of GE MUSE ECGs, with their median beats. Since 0.2.0, Medorama connects
+databases instead of
+importing data: OMOP, SQL views, or a SQLite database built with the new
+[db-builder](db-builder/README.md). Each database's workspace and indexes are encrypted with that
+database's own key, and access is granted per database. The release also has a full synthetic
+demo of 40 patients in six databases, and the fixes of a senior engineering, clinical and
+privacy review. A 0.1.0 installation is set up again rather than updated
+([upgrading from 0.1.0](docs/install.md#upgrading-from-010)); every change is in the
+[changelog](medorama/CHANGELOG.md).
 
 ## Citation, author and contributing
 
